@@ -1,0 +1,248 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+}
+
+.sky{
+    position:relative;
+    width:100%;
+    height:100vh;
+    background:linear-gradient(to bottom,#87CEEB,#E0F7FA);
+}
+
+/* Sun */
+.sun{
+    width:100px;
+    height:100px;
+    background:#FFD700;
+    border-radius:50%;
+    position:absolute;
+    top:40px;
+    right:80px;
+    box-shadow:0 0 40px #FFD700;
+    animation:rotateSun 10s linear infinite;
+}
+
+@keyframes rotateSun{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* Clouds */
+
+.cloud{
+    position:absolute;
+    background:white;
+    width:180px;
+    height:60px;
+    border-radius:50px;
+}
+
+.cloud::before{
+    content:"";
+    position:absolute;
+    width:70px;
+    height:70px;
+    background:white;
+    border-radius:50%;
+    top:-30px;
+    left:20px;
+}
+
+.cloud::after{
+    content:"";
+    position:absolute;
+    width:80px;
+    height:80px;
+    background:white;
+    border-radius:50%;
+    top:-35px;
+    right:20px;
+}
+
+.cloud1{
+    top:80px;
+    left:-220px;
+    animation:moveCloud 30s linear infinite;
+}
+
+.cloud2{
+    top:180px;
+    left:-300px;
+    animation:moveCloud 45s linear infinite;
+}
+
+@keyframes moveCloud{
+
+0%{
+left:-300px;
+}
+
+100%{
+left:120%;
+}
+
+}
+
+/* Bird */
+
+.bird{
+    position:absolute;
+    width:80px;
+    top:150px;
+    left:-100px;
+    animation:flyBird 12s linear infinite;
+}
+
+@keyframes flyBird{
+
+0%{
+left:-100px;
+top:180px;
+}
+
+50%{
+top:120px;
+}
+
+100%{
+left:110%;
+top:180px;
+}
+
+}
+
+/* Flowers */
+
+.flower{
+    width:80px;
+    position:absolute;
+    animation:floatFlower 3s ease-in-out infinite;
+}
+
+.flower1{
+    left:15%;
+    bottom:80px;
+}
+
+.flower2{
+    left:45%;
+    bottom:80px;
+}
+
+.flower3{
+    left:75%;
+    bottom:80px;
+}
+
+@keyframes floatFlower{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-20px);
+}
+
+}
+
+/* Content */
+
+.content{
+    position:absolute;
+    width:100%;
+    top:35%;
+    text-align:center;
+}
+
+.content h1{
+    font-size:55px;
+    color:#2E7D32;
+    animation:fadeIn 2s;
+}
+
+.content p{
+    margin-top:20px;
+    font-size:22px;
+    color:#444;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    background:#43A047;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+button:hover{
+    background:#2E7D32;
+    transform:scale(1.1);
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(-40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* Grass */
+
+.grass{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:100px;
+    background:#4CAF50;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.content h1{
+font-size:34px;
+}
+
+.content p{
+font-size:18px;
+padding:0 20px;
+}
+
+.sun{
+width:70px;
+height:70px;
+}
+
+.bird{
+width:60px;
+}
+
+.flower{
+width:55px;
+}
+
+}
